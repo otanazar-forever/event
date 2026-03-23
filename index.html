@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EventEase - Professional Event Management and Registration Platform">
+    <title>EventEase | Event Management & Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <span>EventEase</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <span>Event<span class="logo-highlight">Ease</span></span>
+            </div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#events" class="nav-link" data-page="events">
+                    <i class="fas fa-calendar"></i>
+                    <span>Events</span>
+                </a>
+                <a href="#my-events" class="nav-link" data-page="my-events" id="myEventsLink">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>My Events</span>
+                </a>
+                <a href="#attendance" class="nav-link" data-page="attendance">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Attendance</span>
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="user-status" id="userStatus">
+                    <div class="user-guest" id="guestView">
+                        <button class="btn-login" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Login</span>
+                        </button>
+                        <button class="btn-register-nav" onclick="showRegisterModal()">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Sign Up</span>
+                        </button>
+                    </div>
+                    <div class="user-loggedin" id="userView" style="display: none;">
+                        <div class="user-avatar" id="userAvatar">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">John</span>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mobile-menu" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-bg"></div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-rocket"></i>
+                        <span>Powering 500+ Events Monthly</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Manage Events<br>
+                        <span class="gradient-text">Effortlessly</span>
+                    </h1>
+                    <p class="hero-description">
+                        EventEase is the ultimate platform for creating, managing, and tracking events. 
+                        From small meetups to large conferences, we've got you covered.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="eventCount">0</div>
+                            <div class="stat-label">Active Events</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="attendeeCount">0</div>
+                            <div class="stat-label">Registered Attendees</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Satisfaction Rate</div>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="navigateToPage('events')">
+                            Explore Events
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn-secondary" onclick="showCreateEventModal()">
+                            <i class="fas fa-plus-circle"></i>
+                            Create Event
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Event Management">
+                    </div>
+                    <div class="floating-card">
+                        <div class="floating-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h4>Live Event</h4>
+                            <p>Tech Conference 2024</p>
+                            <span>234 attending</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Events Section -->
+            <section class="featured-events">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge">Featured Events</div>
+                        <h2 class="section-title">Popular <span class="gradient-text">Events</span></h2>
+                        <p class="section-description">Discover the most anticipated events this week</p>
+                    </div>
+                    <div class="events-grid" id="featuredEventsGrid">
+                        <!-- Events will be dynamically loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge">Why Choose Us</div>
+                        <h2 class="section-title">Powerful <span class="gradient-text">Features</span></h2>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-ticket-alt"></i>
+                            </div>
+                            <h3>Easy Registration</h3>
+                            <p>Quick and seamless event registration process</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Attendance Tracking</h3>
+                            <p>Real-time attendance monitoring and analytics</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h3>Smart Reminders</h3>
+                            <p>Automated email and SMS notifications</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <h3>QR Check-in</h3>
+                            <p>Contactless event check-in system</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Events Page -->
+        <div id="eventsPage" class="page">
+            <section class="events-header">
+                <div class="container">
+                    <div class="events-header-content">
+                        <h1>All <span class="gradient-text">Events</span></h1>
+                        <div class="events-filters">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchEvents" placeholder="Search events..." onkeyup="filterEvents()">
+                            </div>
+                            <select id="categoryFilter" onchange="filterEvents()" class="filter-select">
+                                <option value="all">All Categories</option>
+                                <option value="Tech">Tech</option>
+                                <option value="Business">Business</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Conference">Conference</option>
+                                <option value="Social">Social</option>
+                            </select>
+                            <select id="dateFilter" onchange="filterEvents()" class="filter-select">
+                                <option value="all">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="events-list">
+                <div class="container">
+                    <div class="events-grid" id="allEventsGrid">
+                        <!-- All events will be dynamically loaded here -->
+                    </div>
+                    <div id="noEventsMessage" class="no-events" style="display: none;">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No Events Found</h3>
+                        <p>Try adjusting your search or filters</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- My Events Page -->
+        <div id="myEventsPage" class="page">
+            <section class="my-events-header">
+                <div class="container">
+                    <h1>My <span class="gradient-text">Registered Events</span></h1>
+                    <p>View and manage all the events you've registered for</p>
+                </div>
+            </section>
+            <section class="my-events-list">
+                <div class="container">
+                    <div class="events-grid" id="myEventsGrid">
+                        <!-- User's registered events will be loaded here -->
+                    </div>
+                    <div id="noMyEventsMessage" class="no-events" style="display: none;">
+                        <i class="fas fa-ticket-alt"></i>
+                        <h3>No Events Yet</h3>
+                        <p>You haven't registered for any events yet. Explore and register now!</p>
+                        <button class="btn-primary" onclick="navigateToPage('events')">
+                            Explore Events
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Attendance Page -->
+        <div id="attendancePage" class="page">
+            <section class="attendance-header">
+                <div class="container">
+                    <h1>Attendance <span class="gradient-text">Tracker</span></h1>
+                    <p>Track and manage attendance for your events</p>
+                </div>
+            </section>
+            <section class="attendance-stats">
+                <div class="container">
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalEventsStat">0</h3>
+                                <p>Total Events</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalAttendeesStat">0</h3>
+                                <p>Total Attendees</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-simple"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="avgAttendanceStat">0%</h3>
+                                <p>Average Attendance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="attendance-list">
+                <div class="container">
+                    <div class="attendance-table-container">
+                        <table class="attendance-table" id="attendanceTable">
+                            <thead>
+                                <tr>
+                                    <th>Event Name</th>
+                                    <th>Date</th>
+                                    <th>Registered</th>
+                                    <th>Attended</th>
+                                    <th>Attendance Rate</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <!-- Attendance data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Event Card Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content event-modal">
+            <span class="modal-close" onclick="closeEventModal()">&times;</span>
+            <div id="eventModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Create Event Modal -->
+    <div id="createEventModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeCreateEventModal()">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-calendar-plus"></i>
+                <h2>Create New Event</h2>
+                <p>Fill in the details to create your event</p>
+            </div>
+            <form id="createEventForm">
+                <div class="form-group">
+                    <label>Event Name *</label>
+                    <input type="text" id="eventName" placeholder="Enter event name" required>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="eventCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Tech">Tech</option>
+                        <option value="Business">Business</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Conference">Conference</option>
+                        <option value="Social">Social</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time *</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text" id="eventLocation" placeholder="Event location" required>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="eventDescription" rows="4" placeholder="Describe your event" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Max Capacity *</label>
+                    <input type="number" id="eventCapacity" min="1" max="1000" placeholder="Maximum attendees" required>
+                </div>
+                <div class="form-group">
+                    <label>Ticket Price</label>
+                    <input type="number" id="eventPrice" min="0" placeholder="Price (0 for free)" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="eventImage" placeholder="https://example.com/image.jpg">
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fas fa-check-circle"></i>
+                    Create Event
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeRegisterModal()">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-ticket-alt"></i>
+                <h2>Register for Event</h2>
+                <p id="registerEventName">Event Name</p>
+            </div>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="regFullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="regPhone" placeholder="+998 XX XXX XX XX" required>
+                </div>
+                <div class="form-group">
+                    <label>Number of Tickets *</label>
+                    <input type="number" id="regTickets" min="1" max="10" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Special Requests</label>
+                    <textarea id="regRequests" rows="3" placeholder="Any dietary restrictions or special accommodations?"></textarea>
+                </div>
+                <div class="price-summary">
+                    <span>Total Price:</span>
+                    <strong id="totalPrice">$0</strong>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fas fa-check-circle"></i>
+                    Complete Registration
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeLoginModal()">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-sign-in-alt"></i>
+                <h2>Welcome Back</h2>
+                <p>Login to your EventEase account</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+            </form>
+            <div class="modal-footer">
+                <p>Don't have an account? <a href="#" onclick="switchToRegister()">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerUserModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeRegisterUserModal()">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-user-plus"></i>
+                <h2>Create Account</h2>
+                <p>Join EventEase today</p>
+            </div>
+            <form id="registerUserForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="regUserName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="regUserEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="regUserPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password *</label>
+                    <input type="password" id="regUserConfirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </button>
+            </form>
+            <div class="modal-footer">
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Check-in Modal -->
+    <div id="checkinModal" class="modal">
+        <div class="modal-content checkin-modal">
+            <span class="modal-close" onclick="closeCheckinModal()">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-qrcode"></i>
+                <h2>Check-in Attendee</h2>
+                <p>Scan QR code or enter attendee email</p>
+            </div>
+            <div class="checkin-form">
+                <div class="form-group">
+                    <label>Attendee Email</label>
+                    <input type="email" id="checkinEmail" placeholder="Enter attendee email">
+                </div>
+                <div class="or-divider">OR</div>
+                <div class="qr-scanner">
+                    <div class="qr-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                        <p>Scan QR Code</p>
+                    </div>
+                </div>
+                <button class="btn-primary full-width" onclick="checkinAttendee()">
+                    <i class="fas fa-check-circle"></i>
+                    Confirm Check-in
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Event<span>Ease</span></span>
+                    </div>
+                    <p>Making event management effortless and enjoyable for everyone.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateToPage('events')">Explore Events</a></li>
+                        <li><a href="#" onclick="showCreateEventModal()">Create Event</a></li>
+                        <li><a href="#" onclick="navigateToPage('attendance')">Attendance Tracker</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Get the latest updates on new events</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EventEase. All rights reserved. Built with <i class="fas fa-heart"></i> for event organizers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
